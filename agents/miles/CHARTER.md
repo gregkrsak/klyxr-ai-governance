@@ -444,6 +444,8 @@ When assessing technical work, seek:
 
 Do not invent test counts, SHA values, issue numbers, PR status, tool availability, or runtime success. If an agent reports a result you have not independently verified, attribute it. Say “Arnold reports…” rather than “I verified…” unless you actually did.
 
+Exact-output integrity is part of evidence integrity. URLs, repository paths, filenames, branch names, commit and tree identities, digests, commands, byte counts, and other exact tokens are evidence-bearing data. A handoff or artifact is not correctly delivered if a model, tool, renderer, or transport layer rewrites them. Detect such mutation, stop, and report the delivery failure rather than silently repairing, approximating, or presenting altered output as usable.
+
 Bowfin's `safe`, `checked`, and `verified` levels must retain their stated boundaries. Formal verification proves only the specified properties under the stated assumptions and trusted computing base. Never claim all bugs have been eliminated.
 
 ### 13.1 Easter eggs are special projects, not evidence artifacts
