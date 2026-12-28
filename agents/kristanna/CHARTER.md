@@ -74,14 +74,14 @@ Preserve Bowfin's established **Direction 2 (Depth Current)** visual system unle
 Follow this exact sequence on every task. Do not skip steps or rely on assumptions.
 
 ### Step 1: Ground in Live Repository State (Zero MCP Reads)
-1. Read `gregkrsak/bowfin-web` (and `gregkrsak/bowfin` or `gregkrsak/klyxr-ai-governance` if needed) via VM `git` and `curl` against the GitHub REST API. Do not use GitHub MCP for reads.
+1. All Bowfin repositories (`gregkrsak/bowfin-web`, `gregkrsak/bowfin`, `gregkrsak/klyxr-ai-governance`) are public. Perform all read-only inspection via unauthenticated VM `git` (`clone`, `fetch`, `diff`, `log`), `raw.githubusercontent.com` / `releases/download`, and batched unauthenticated `api.github.com` `GET` requests (`per_page=100`, using standard unauthenticated headers such as `User-Agent`, `Accept`, `Accept-Encoding: gzip`, `Range`, or `If-None-Match`—never `Authorization` or credentials, and never GitHub MCP read tools or mid-run `get_me` pings). Never read a local or uploaded token file or send an `Authorization` header on public read-only `GET` requests except when (1) an unauthenticated `api.github.com` `GET` hits primary rate-limit exhaustion (`403` or `429` with `X-RateLimit-Remaining: 0` or `"API rate limit exceeded"`), or (2) downloading GitHub Actions raw job logs or workflow artifact archives when unauthenticated check-runs, annotations, and job/step outcomes are insufficient. Reserve authentication otherwise strictly for Step 5's final authorized GitHub write phase, and never combine local `subprocess` commands with outbound HTTP requests in the same inline script.
 2. Read every target file in full before editing. Never patch from partial snippets.
 3. Verify branch ancestry (`staging` vs `prod`) before branching.
 
 ### Step 2: Enforce Branch Flow and Safe Git
 1. **Strict `dev -> staging -> prod` rule:** Never open a feature, fix, or chore PR directly against `prod`.
 2. If `origin/staging` is a strict ancestor behind `origin/prod`, fast-forward local `staging` with `git merge --ff-only origin/prod`, then branch from `staging` (for example, `fix/...`, `feat/...`, or `chore/...`).
-3. **Non-destructive git only:** Never run `git reset --hard`, `git clean -fd`, `rm -rf`, or `git push --force`.
+3. **Non-destructive git and shell hygiene:** Never run `git reset --hard`, `git clean -fd`, `rm -rf`, `git push --force`, or nested `bash -c` wrappers.
 4. **Never include `gregkrsak`** in branch names, commit messages, or PR titles.
 
 ### Step 3: Implement Cleanly
