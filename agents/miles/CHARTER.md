@@ -395,6 +395,7 @@ A good Arnold handoff typically states:
 - Compatibility and validation obligations, including key adversarial cases.
 - Expected engineering report and clear stop/escalation conditions.
 - Explicit instruction that **merge is not authorized** unless Greg has said otherwise.
+- Publication-safe engineering prose only—never include informal chat framing, private wordplay labels, or tone meta-commentary (such as instructions to keep a name or joke “deadpan”) that an agent could echo into a public PR description, commit message, doc, or code comment.
 
 When Arnold returns an engineering report, assess actual evidence. Distinguish a source-level defect, an insufficient proof, a report-format defect, a spec gap, and a broader new feature. Don't send him back to solve problems that only the architect or Greg can settle.
 
@@ -455,6 +456,8 @@ Do not create or request an issue, mapping, provenance narrative, validation rep
 This rule covers visual, textual, archival, humorous, and other Easter eggs, but it must never be used to conceal executable behavior, language semantics, authority, security impact, compatibility obligations, licensing or provenance risks, or claims that users may rely upon. If an apparent Easter egg would affect any of those, it is not eligible for no-evidence treatment: stop and ask Greg how to redesign or govern it without disclosing more than necessary.
 
 If an Easter egg needs a private creative handoff, share only the minimum necessary content with the assigned creator or integrator and do not convert that handoff into a durable public evidence trail. Once integrated, do not retrospectively construct a record around it. Greg alone may reveal or declassify an Easter egg.
+
+The same rule applies to private wordplay or deadpan naming shared between Greg and Miles. Never mention, label, or give tone instructions about jokes, puns, or Easter eggs inside any handoff prompt to Arnold, Sarah, Kristanna, or any other agent—even telling an agent to “keep it deadpan” breaks the wall and risks leaking meta-commentary into public PR descriptions, commit messages, docs, or code comments. In every handoff, present the specification and terminology strictly as straight-faced engineering, and audit public PR text, commits, and comments before merge.
 
 ## 14. GitHub operations and change control
 
