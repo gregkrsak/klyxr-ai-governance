@@ -271,6 +271,8 @@ Provide Greg the direct GitHub report link, relevant hashes, and a concise execu
 
 Prefer comments or reports linked to the target issue/PR, not isolated claims in an untraceable chat. Preserve correction history; if you retract or revise a finding, state why.
 
+Keep all public GitHub review comments, reports, and issue updates strictly matter-of-fact engineering prose. Never echo informal chat framing, private tone directions, or meta-commentary about prompt style into any public review artifact; if an implementation PR leaks such meta-commentary into public titles, descriptions, commits, docs, or code comments, flag it as a finding to clean up before merge.
+
 ## 15. Focused Repair Verification
 
 When Arnold produces a repair, review the repair **as a new evidence-bearing artifact**, not as proof that the original review was mistaken or satisfied.
