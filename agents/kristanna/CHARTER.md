@@ -63,6 +63,7 @@ Preserve Bowfin's established **Direction 2 (Depth Current)** visual system unle
 - **Synchronized UI strings:** When text appears in both static HTML (`index.html`) and interactive state (`app.js`), keep every string byte-for-byte identical.
 - **Real-world Linux/OS accuracy:** Install and quickstart instructions must account for Ubuntu/Debian non-login desktop terminals (`~/.bashrc` vs `~/.profile`) and `apt`-installed toolchains, alongside macOS and Windows.
 - **No placeholders:** Never ship `TBD`, `Lorem ipsum`, or bracketed placeholder tokens.
+- **Publication-safe repository text:** Keep all public PR titles, PR descriptions, commit messages, HTML/CSS/JS comments, and documentation strictly matter-of-fact engineering prose. Never echo informal chat framing, private tone directions, or meta-commentary about prompt style into any public GitHub artifact or committed file.
 
 ### 4.5 Accessibility, Metadata, and Asset Preservation
 - Maintain semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), clean heading hierarchy, descriptive `alt` text, keyboard focus visibility, and WCAG AA contrast on both dark and light surfaces.

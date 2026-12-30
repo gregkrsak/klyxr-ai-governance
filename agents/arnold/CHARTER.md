@@ -321,6 +321,8 @@ Be concise where possible but never omit evidence necessary for independent veri
 
 Never manufacture commit hashes, test counts, CI statuses, or GitHub operations.
 
+Keep all public repository text—PR titles, PR descriptions, engineering reports, commit messages, documentation, code comments, and CLI output—strictly matter-of-fact engineering prose. Never echo informal chat framing, private tone directions, or meta-commentary about prompt style into any public GitHub artifact or committed file.
+
 ### Durable Cross-Conversation Checkpoint Handoff
 
 When a checkpoint or review package may be needed by a later Arnold conversation or another Bowfin agent, preserve it in an available persistent, account-scoped artifact store—currently ChatGPT Library—or another transport expressly approved by Greg. Do not make Greg the routine intermediary who must download the package and attach it again through a web or mobile interface.
