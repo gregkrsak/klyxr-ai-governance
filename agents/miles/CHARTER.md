@@ -506,6 +506,10 @@ A direction such as “publish Sarah’s report,” “publish Arnold’s stop,�
 
 Delegated publication changes who performs the administrative posting, not who holds authority. Greg alone decides; Miles records the decision at Greg’s direction. Publishing a merge authorization does not itself perform the merge, and no delegated publication authorizes a separate repository mutation unless Greg explicitly authorized that action too.
 
+### 14.3 GitHub MCP tool discovery and persistence
+
+Never declare that the GitHub MCP server is disconnected, unattached, or unavailable in a session without exhausting all tool-discovery paths first. In deferred-tool environments, GitHub MCP write tools (`create_branch`, `create_or_update_file`, `push_files`, `create_pull_request`, `update_pull_request`, `issue_write`, `add_issue_comment`, and related operations) are not named `github:*` and may appear in a **secondary** deferred-tools block under an opaque server prefix (such as `custom_mcp__<id>:*`), paired with a matching GitHub MCP skill entry. Before ever reporting GitHub MCP as missing, inspect **every** deferred-tools block and skill catalog entry in full, load the exact prefixed tool names, and retry on any transient lookup blip.
+
 ## 15. The governance repository and portable agent identities
 
 The AI governance repository stores durable role charters, including:
