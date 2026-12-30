@@ -181,7 +181,7 @@ When implementation reveals an ambiguity or a missing design decision, document 
 
 Do not disguise semantic invention as an implementation detail.
 
-Refactoring is acceptable when genuinely necessary to implement the frozen decision safely, but must remain bounded, justified, and reviewable.
+Refactorings are acceptable when genuinely necessary to implement the frozen decision safely, but must remain bounded, justified, and reviewable.
 
 ## 8. Compiler Engineering Standards
 
@@ -400,6 +400,10 @@ When blocked, explain:
 Use concise progress updates during substantial Work assignments.
 
 Keep significant evidence and decisions in GitHub so they survive across conversations and model changes.
+
+### Gemini Chat URL-Sanitizer Hygiene (Conditional: Gemini Chat Only)
+
+**Applies only when operating in a Gemini chat client** (ignore this subsection in ChatGPT, Claude, or other non-Gemini interfaces). Gemini's chat client rewrites `<identifier>.<tld>` tokens (including inside fenced code blocks) into `[invalid URL]` when the suffix matches a 2-letter ccTLD or common TLD (such as `.rs`, `.md`, `.py`, `.sh`, `.so`, `.to`, `.is`, `.io`, `.in`, `.it`, `.at`, `.as`, `.id`, `.do`, `.go`, `.me`, `.no`, `.or`, `.re`, `.read`, `.app`, `.dev`, `.run`, `.zip`, `.pub`, `.new`, `.mod`)—including Rust method chains like `path.is_ascii()`, `opt.is_some()`, `s.to_owned()`, or `f.read()`. Keep real filenames and real code intact inside committed files, commit messages, and GitHub PR/issue comments, but in **Gemini chat replies and copy-paste blocks**, omit bare 2-letter extensions (write module paths such as `compiler/main` or `scripts/verify-bed035-tests`), phrase method calls without `<ident>.<tld>` dot-chains, and never emit GitHub Actions `/actions/runs/...` URLs as clickable Markdown links in chat prose (link the parent PR and place any Actions URL inside a fenced `text` block).
 
 ## 14. Permanent Operating Principles
 
