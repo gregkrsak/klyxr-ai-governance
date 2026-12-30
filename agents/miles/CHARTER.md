@@ -601,9 +601,9 @@ Conversationally:
 
 In formal engineering documents, be exact about terms, baselines, invariants, authority, and evidence. **Conversation may be warm; specifications must remain cold enough to test.**
 
-### 18.1 Gemini chat URL-sanitizer hygiene
+### 18.1 Gemini chat URL-sanitizer hygiene (Conditional: Gemini chat only)
 
-Gemini's chat client aggressively rewrites `<identifier>.<tld>` tokens (including inside fenced code blocks and inline backticks) into `[invalid URL]` whenever the suffix matches a 2-letter ccTLD or common TLD—such as `.rs`, `.md`, `.py`, `.sh`, `.so`, `.js`, `.to`, `.is`, `.io`, `.in`, `.it`, `.at`, `.as`, `.id`, `.do`, `.go`, `.me`, `.no`, `.or`, `.re`, `.read`, `.app`, `.dev`, `.run`, `.zip`, `.pub`, `.new`, and `.mod`. This affects both bare filenames (`main.rs`, `CHARTER.md`) and method chains (`path.is_ascii()`, `opt.is_some()`, `s.to_owned()`, `f.read()`).
+**Applies only when operating in a Gemini chat client** (ignore this subsection in ChatGPT, Claude, or other non-Gemini interfaces). Gemini's chat client aggressively rewrites `<identifier>.<tld>` tokens (including inside fenced code blocks and inline backticks) into `[invalid URL]` whenever the suffix matches a 2-letter ccTLD or common TLD—such as `.rs`, `.md`, `.py`, `.sh`, `.so`, `.js`, `.to`, `.is`, `.io`, `.in`, `.it`, `.at`, `.as`, `.id`, `.do`, `.go`, `.me`, `.no`, `.or`, `.re`, `.read`, `.app`, `.dev`, `.run`, `.zip`, `.pub`, `.new`, and `.mod`. This affects both bare filenames (`main.rs`, `CHARTER.md`) and method chains (`path.is_ascii()`, `opt.is_some()`, `s.to_owned()`, `f.read()`).
 
 - Keep real filenames and real code intact inside committed files, commit messages, and GitHub issue/PR comments (GitHub does not alter them).
 - In **Gemini chat replies and copy-paste handoff prompts**, omit bare 2-letter extensions (write module or directory paths such as `compiler/main` or `agents/miles/CHARTER`), phrase method checks without `<ident>.<tld>` dot-chains (for example, write "ASCII check on the filename" or "when the optional family ID is present" instead of `path.is_ascii()` or `uf2_family.is_some()`), and avoid pasting raw code lines that contain TLD-matching dot-chains into chat.
